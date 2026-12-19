@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コンクセル（Conxel）</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#10253a;--night:#08182c;--paper:#faf7ef;--orange:#bd421e;--gold:#ffb772;--teal:#006d70}
+body{background:#030911;overflow:hidden;font:32px/1.5 "Hiragino Sans","Yu Gothic Medium","Meiryo",sans-serif;color:var(--ink);font-feature-settings:"palt";letter-spacing:.025em}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--zoom,1))}
+.slide{--key:var(--orange);--sub:#4c6172;--rule:#11283c33;position:relative;display:none;overflow:hidden;width:1920px;height:1080px;padding:56px 96px;background:var(--paper);isolation:isolate}
+.slide.on{display:block}
+.dark{background:var(--night);color:#fffaf1;--key:var(--gold);--sub:#c0d4e6;--rule:#ffffff40}
+h1,h2,h3,b,strong{font-weight:700}
+h2{font-size:66px;line-height:1.27;letter-spacing:.012em;margin:20px 0 36px}
+h3{font-size:41px;line-height:1.38}
+em{color:var(--key);font-style:normal;font-weight:700}
+small{font-size:26px;color:var(--sub)}
+header{display:flex;align-items:center;gap:20px;font-size:24px;letter-spacing:.12em;font-weight:bold;color:var(--sub)}
+header:before{content:"";width:37px;height:36px;background:currentColor;clip-path:polygon(0 29%,50% 0,100% 29%,50% 56%,0 29%,0 41%,50% 68%,100% 41%,100% 53%,50% 81%,0 53%,0 65%,50% 92%,100% 65%,100% 76%,50% 100%,0 76%);color:var(--key)}
+header b{font:700 24px/1 "Helvetica Neue",sans-serif;letter-spacing:.16em;color:var(--key);border-right:2px solid var(--rule);padding-right:21px}
+footer{position:absolute;bottom:30px;left:96px;right:96px;display:flex;align-items:center;justify-content:flex-end;gap:32px;color:var(--sub);font-size:24px}
+footer span{font:500 23px/1.4 "Helvetica Neue",sans-serif;letter-spacing:.09em;margin-right:auto;font-feature-settings:"tnum"}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule);padding:4px 0}
+a:after{content:" ↗";color:var(--key);font-family:"Helvetica Neue",sans-serif}
+a:hover,a:focus-visible{color:var(--key);border-color:currentColor}
+figure{position:relative;overflow:hidden}
+video,img,svg{display:block}
+video,.poster,figure>img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,center)}
+.poster{display:none}
+.bleed{position:absolute;inset:0;z-index:-2}
+.shade{position:absolute;inset:0;z-index:-1}
+.cover .bleed{--pos:50% 35%}
+.cover .shade{background:linear-gradient(0deg,#041125 0%,#041125eb 16%,#04112599 29%,transparent 45%)}
+.cover article{position:absolute;bottom:76px;left:0;width:100%;text-align:center;text-shadow:0 3px 14px #031021}
+.cover h1{font-size:117px;letter-spacing:.01em;line-height:1.24}
+.cover h1 span{font:500 66px Georgia,serif;letter-spacing:.02em;color:#ffe2b0}
+.cover p{font-size:49px;font-weight:600}
+.cover small{display:block;margin-top:8px;font-size:31px;color:#ffe2b0}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.comparison figure{background:#102641;height:452px}
+.comparison img{object-position:50% 50%}
+.comparison h3{margin:20px 0 4px}
+.comparison p,.details{color:var(--sub)}
+.comparison svg{width:100%;height:100%}
+.takeaway{margin-top:30px;border-top:2px solid var(--rule);padding-top:22px;font-size:40px;font-weight:bold}
+.plate{position:absolute;left:96px;top:277px;width:604px;height:604px}
+.diagram{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.point{position:absolute;top:299px;left:118px;background:#071a30e8;color:white;padding:8px 20px;font:27px/1.5 monospace}
+.example{position:absolute;left:96px;top:911px;font-size:32px}
+.layers{position:absolute;top:290px;left:1315px;display:grid;grid-template-rows:repeat(4,140px);width:509px}
+.layers div{display:flex;flex-direction:column;justify-content:center}
+.layers b{font-size:42px;line-height:1.4}
+.layers p{color:var(--sub);font-size:28px}
+.layers div:nth-child(3) b{color:var(--orange)}
+.core h2{font-size:50px;margin-bottom:10px}
+.core .definition{font-size:34px}
+.core .key-label{position:absolute;left:1315px;top:256px;color:var(--sub);font-size:24px;letter-spacing:.12em}
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:48px 0 0}
+.triptych figure{height:716px}
+.triptych figcaption{position:absolute;inset:auto 0 0;padding:110px 0 25px;text-align:center;background:linear-gradient(transparent,#051325ee 66%);font-size:48px;font-weight:bold}
+.triptych small{display:block;color:#fffaf1;font-weight:500;font-size:28px}
+.triptych figure:nth-child(1){--pos:16% 50%}
+.triptych figure:nth-child(2) video,.triptych figure:nth-child(2) img{position:absolute;width:2048px;height:auto;left:-812px;top:-248px}
+.triptych figure:nth-child(3){--pos:58% 50%}
+.triptych figure:nth-child(3) small{font-size:24px}
+.ocean .shade{background:linear-gradient(transparent 51%,#03152bb0 72%,#021329eb)}
+.ocean article{position:absolute;left:96px;bottom:132px}
+.ocean h2{font-size:83px;margin:16px 0}
+.ocean p{font-size:36px}
+.ocean small{font-size:28px;letter-spacing:.1em}
+.film h2{margin:6px 0 15px;display:flex;align-items:baseline;justify-content:space-between}
+.film h2 small{font-weight:500;font-size:29px}
+.film figure{height:720px;width:1280px;margin:auto}
+.film footer,.mint footer{bottom:20px}
+.film p{text-align:center;margin-top:14px;font-size:35px}
+.mint{background:#142b33}
+.mint h2{margin:6px 0 12px}
+.mint figure{width:1180px;height:636px;margin:0 auto}
+.mint figcaption{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:1fr 1fr;background:#142b33;text-align:center;font-size:29px;line-height:48px;font-weight:bold}
+.mint figcaption span:last-child{color:var(--gold)}
+.mint p{text-align:center;margin-top:13px}
+.mint .formats{font-size:26px;margin-top:5px;color:var(--sub)}
+.flow{display:grid;grid-template-columns:460px 128px 552px 128px 460px;align-items:center;text-align:center;margin-top:40px}
+.flow article{height:409px;display:grid;align-content:center;justify-items:center;gap:9px}
+.flow svg,.flow figure{width:330px;height:216px;margin-bottom:21px}
+.flow p{color:var(--sub)}
+.flow .save svg{width:500px}
+.flow .save{background:#e7f2ef;color:var(--teal);border-block:3px solid}
+.flow i{height:2px;background:var(--ink);position:relative;margin:0 25px}
+.flow i:after{content:"";position:absolute;right:0;top:-9px;width:18px;height:18px;border:solid var(--ink);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.flow-note{text-align:center;margin-top:61px;font-size:37px;line-height:1.85}
+.limit-grid{display:grid;grid-template-columns:690px 1fr;gap:82px;margin-top:53px}
+.arc{height:520px}
+.arc img{width:1900px;height:auto;position:absolute;top:-280px;left:-42px}
+.arc svg{position:absolute;inset:0}
+.limit-grid figcaption{margin-top:21px}
+.limit-grid article{border-top:1px solid var(--rule);padding:23px 0 26px}
+.limit-grid h3{font-size:38px;margin-bottom:5px}
+.limit-grid p{color:var(--sub)}
+.limit-grid small,.uses small{color:var(--key);font-weight:bold;display:block;margin-bottom:6px}
+.uses-grid{display:grid;grid-template-columns:620px 385px minmax(0,1fr);gap:30px;margin-top:48px}
+.uses-grid h3{font-size:38px;margin-bottom:20px}
+.uses-grid figure{height:334px}
+.uses-grid article:first-child video,.uses-grid article:first-child img{object-fit:contain}
+.uses-grid article:last-child figure{--pos:85% 50%}
+.uses-grid .scenes{display:grid;grid-template-rows:repeat(3,108px);gap:5px;background:none}
+.scenes video,.scenes img{min-height:0;min-width:0}
+.uses-grid p{margin-top:25px}
+.uses-grid .scenes+p small{display:block;margin-top:8px;color:var(--sub);font-size:24px;font-weight:500;letter-spacing:0}
+.uses-grid article:last-child p{font-size:32px;letter-spacing:0}
+.uses aside{border-top:1px solid var(--rule);padding-top:18px;margin-top:42px;color:var(--sub);font-size:28px}
+.uses small{display:inline;margin-right:15px}
+.future .bleed{left:auto;width:936px;--pos:50% 78%}
+.future .shade{background:linear-gradient(90deg,#08182c 50%,#08182cce 56%,#08182c45 76%),linear-gradient(0deg,#051525bb,transparent 28%,transparent 66%,#08182c99)}
+.future h2{font-size:69px;margin-top:48px}
+.future article{width:1020px;margin-top:55px;line-height:1.8;font-size:35px}
+.future h3{color:var(--gold);margin:36px 0 9px}
+.future aside{position:absolute;bottom:117px;width:957px;padding-top:19px;border-top:1px solid var(--rule);font-size:30px;color:var(--sub);line-height:1.65}
+.showcase{display:flex;gap:16px;margin-top:30px}
+.showcase a{flex:1;min-width:0;font-size:28px;font-weight:bold;padding-bottom:12px;letter-spacing:0;border:none}
+.showcase a:after{content:none}
+.showcase span:after{content:" ↗";color:var(--key);font-family:"Helvetica Neue",sans-serif}
+.showcase small{display:block;font-size:25px;font-weight:500}
+.showcase img{width:100%;height:180px;object-fit:cover;margin-bottom:11px}
+.showcase a:nth-child(4) img{object-position:50% 75%}
+.showcase a:last-child img{object-fit:contain}
+.showcase+h3{border-top:2px solid var(--rule);padding-top:17px;margin:15px 0 16px;font-size:36px}
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:17px 70px;font-size:30px}
+.credits b{display:block;color:var(--teal);margin-bottom:3px}
+.byline{font-size:28px;color:var(--sub);margin-top:20px}
+.numbers{font-feature-settings:"tnum";letter-spacing:0}
+.measure{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:42px}
+.measure article{border-top:2px solid var(--rule);padding-top:26px}
+.measure h3{margin-bottom:19px}
+.measure p{margin:19px 0 30px}
+.measure strong{font:600 56px/1.25 "Helvetica Neue",sans-serif;color:var(--teal)}
+.measure .timing{display:flex;align-items:center;gap:27px;margin:24px 0}
+.measure h3 small{font-weight:500}
+.measure+aside{border-top:2px solid var(--rule);padding-top:18px;margin-top:10px;font-size:26px}
+table{border-collapse:collapse;width:100%;font-size:34px}
+td,th{padding:20px 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:500}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font:600 44px/1.3 "Helvetica Neue",sans-serif;color:var(--teal)}
+.score table{margin:40px 0 53px}
+.score td{padding:22px 0;font-size:40px}
+.score td:last-child{font-size:58px}
+.score th{font-size:28px;color:var(--sub)}
+.score aside{font-size:35px;line-height:1.7}
+.sources dl{margin-top:38px;display:grid;grid-template-columns:650px 1fr}
+.sources dt,.sources dd{border-top:1px solid var(--rule);padding:21px 0;line-height:1.65}
+.sources dt{font-weight:bold;font-size:34px}
+.sources dd{color:var(--sub)}
+.sources aside{margin-top:32px;font-size:29px}
+@page{size:1920px 1080px;margin:0}
+@media print{
+ html,body{width:1920px;height:auto;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #deck{position:static;transform:none;height:auto}
+ .slide,.slide.on{display:block;break-after:page;break-inside:avoid}
+ .slide:last-child{break-after:auto}
+ video{display:none!important}
+ .poster{display:block}
+}
+</style>
+</head>
+<body>
+<main id="deck">
+<section class="slide dark cover" data-title="コンクセル（Conxel）">
+<figure class="bleed"><video src="assets/hook_night.mp4" autoplay muted loop playsinline poster="assets/hook_night.jpg"></video></figure><div class="shade"></div>
+<article><h1>コンクセル<span>（Conxel）</span></h1>
+<p>絵の中の「金魚」だけを、消せる。</p>
+<small>画素ごとに「意味」を持つ、新しい絵の仕組み。</small></article>
+<footer><a href="../09_コンクセル作品集/viewer/night.html" target="_blank" rel="noopener">夜を泳ぐ</a></footer>
+</section>
+
+<section class="slide" data-title="AI の絵を、人と一緒に描き継ぐには？">
+<header><b>CONXEL</b>問題　／　絵の持ち方を比べる概念図</header>
+<h2>AI の絵を、人と一緒に描き継ぐには？</h2>
+<div class="comparison">
+<article>
+<figure>
+<svg viewBox="0 0 848 452" role="img"><title>曲線と円を組み合わせた金魚。線の端点と曲がり具合を示す。</title>
+<defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#a1d9fe" opacity=".19"/></pattern></defs>
+<rect width="848" height="452" fill="url(#grid)"/>
+<g stroke="#ffd595" stroke-width="3">
+<path d="M365 155Q485 3 632 76Q513 84 493 190" fill="#e75e36"/>
+<path d="M496 212Q650 65 758 120Q644 135 623 208Q676 281 779 281Q631 377 496 212" fill="#fc8951"/>
+<path d="M107 263Q261 14 517 213Q308 410 107 263Z" fill="#ffad59"/>
+<path d="M316 251Q438 243 507 357Q354 356 316 251Z" fill="#ec623e"/>
+<circle cx="210" cy="212" r="28" fill="#1c273d" stroke-width="9"/>
+</g>
+<g fill="#baf8f0" stroke="#baf8f0" stroke-width="3">
+<path d="M107 263L261 14 517 213 308 410Z" stroke-dasharray="9 8" fill="none"/>
+<circle cx="261" cy="14" r="7"/><circle cx="308" cy="410" r="7"/>
+<rect x="98" y="254" width="18" height="18"/><rect x="508" y="204" width="18" height="18"/>
+</g></svg>
+</figure>
+<h3>図形で持つ絵（SVG など）</h3>
+<p>線や円は選べる。細かな描き込みは、<br>点の一つひとつに分けて記録していない。</p>
+</article>
+<article><figure><img src="assets/hair_gust183.jpg" alt="画像生成 AI で描いた「氷の岸」。氷の上で風になびく白い髪"></figure>
+<h3>画像生成 AI の絵は、色の点の集まり。</h3>
+<p>「氷の岸」も、一枚の絵になると、<br>どの点が髪でどの点が空かという情報は残らない。</p></article>
+</div>
+<p class="takeaway">人も AI も、<em>「この点は金魚の尾だ」</em>と分かったまま、同じ絵に描き足したい。</p>
+<footer></footer>
+</section>
+
+<section class="slide core" data-title="ひとつの画素を分解すると、色・深さ・意味・動かし方が重なっている">
+<header><b>CONXEL</b>仕組み</header>
+<h2>ひとつの画素を分解すると、色・深さ・意味・動かし方が重なっている。</h2>
+<p class="definition">画素とは、絵をつくる小さな点。コンクセルでは、人も AI も、その点がどの部品かを読み取れる。</p>
+<img class="plate" src="assets/pixel_crop.png" alt="「夜を泳ぐ」の金魚の尾の付け根">
+<div class="point">点 (855, 345)</div>
+<svg class="diagram" viewBox="0 0 1920 1080" role="img">
+<title>尾の付け根の一点から、画素が持つ色、深さ、意味、動かし方を取り出した模式図</title>
+<defs>
+<linearGradient id="amber" x2=".9" y2=".7"><stop stop-color="#ffcd60"/><stop offset="1" stop-color="#f15a31"/></linearGradient>
+<linearGradient id="aqua" x2=".9" y2=".7"><stop stop-color="#7ce2ca"/><stop offset="1" stop-color="#128490"/></linearGradient>
+<linearGradient id="blue" x2=".9" y2=".7"><stop stop-color="#80a9dd"/><stop offset="1" stop-color="#274d84"/></linearGradient>
+<linearGradient id="coral" x2=".9" y2=".7"><stop stop-color="#ff9473"/><stop offset="1" stop-color="#c03829"/></linearGradient>
+<g id="slab"><path d="M-222 0V16L0 104 222 16V0L0 86Z" fill="currentColor"/><path d="M-222 0 0 -88 222 0 0 89Z" stroke="#fff" stroke-width="3"/><path d="M-222 0V16L0 104V89Z" fill="#fff" opacity=".2"/></g>
+</defs>
+<path d="M398 579H751L860 500" fill="none" stroke="#fff" stroke-width="12"/>
+<path d="M398 579H751L860 500" fill="none" stroke="#10253a" stroke-width="5"/>
+<circle cx="398" cy="579" r="23" fill="none" stroke="#fff" stroke-width="8"/><circle cx="398" cy="579" r="11" fill="#10253a"/>
+<g transform="translate(1045 360) scale(.84) translate(-1045 -325)">
+<path d="M823 325V823M1267 325V823M1045 237V909" stroke="#74869c" stroke-dasharray="7 8" stroke-width="2"/>
+<g transform="translate(1045 823)">
+<use href="#slab" fill="url(#blue)" color="#143b68"/>
+<g fill="none" stroke="white" stroke-width="6"><ellipse cx="-88" cy="10" rx="21" ry="10"/><path d="M-58 6Q-12 -34 84 -6M60 -28 92 -4 53 4"/></g>
+</g>
+<g transform="translate(1045 657)">
+<use href="#slab" fill="url(#coral)" color="#97342a"/>
+<path fill="white" d="M-106 7Q-61 -29 2 -4Q57 -42 108 -28Q61 -9 56 1Q69 18 111 26Q56 41 2 6Q-65 32 -106 7Z"/><circle cx="-75" cy="3" r="5" fill="#be442b"/>
+</g>
+<g transform="translate(1045 491)">
+<use href="#slab" fill="url(#aqua)" color="#0e5d6a"/>
+<path d="M-88 9 0 43 88 9M-88 -7 0 27 88 -7" stroke="white" stroke-width="5" fill="none"/>
+<path d="M-88 -23 0 -54 88 -23 0 10Z" fill="#fff"/>
+</g>
+<g transform="translate(1045 325)">
+<use href="#slab" fill="url(#amber)" color="#bc4725"/>
+<path d="M-117 0 -63 -22 -9 0 -63 22Z" fill="#fff4c3"/><path d="M-54 0 0 -22 54 0 0 22Z" fill="#ffba45"/><path d="M9 0 63 -22 117 0 63 22Z" fill="#d73918"/>
+</g>
+<path d="M1278 325h60M1278 491h60M1278 657h60M1278 823h60" stroke="#8493a0" stroke-width="3"/>
+</g>
+</svg>
+<b class="key-label">コンクセルの画素が持つ情報（模式図）</b>
+<div class="layers">
+<div><b>色</b><p>表面の色、不透明度、後ろに隠れた色</p></div>
+<div><b>深さ</b><p>前後の重なり</p></div>
+<div><b>意味</b><p>どの部品か。ここは金魚の尾。</p></div>
+<div><b>動かし方</b><p>動かす前と後の位置</p></div>
+</div>
+<p class="example">この点を指せば<em>「金魚の尾」</em>と分かる。後ろに重なる鱗や夜空も、部品ごとに記録されている。</p>
+<footer><a href="../09_コンクセル作品集/viewer/night.html" target="_blank" rel="noopener">夜を泳ぐ</a></footer>
+</section>
+
+<section class="slide dark" data-title="意味で選んで、隠す・動かす・光らせる">
+<header><b>CONXEL</b>実演</header>
+<h2>意味で選んで、隠す・動かす・光らせる。</h2>
+<div class="triptych">
+<figure><video src="assets/demo_hide.mp4" autoplay muted loop playsinline poster="assets/demo_hide.jpg"></video><figcaption>隠す<small>猫だけ消しても、後ろの街は残る</small></figcaption></figure>
+<figure><video src="assets/demo_move.mp4" autoplay muted loop playsinline poster="assets/demo_move.jpg"></video><figcaption>動かす<small>髪だけ取り出して、風で揺らす</small></figcaption></figure>
+<figure><video src="assets/demo_light_tide.mp4" autoplay muted loop playsinline poster="assets/demo_light_tide.jpg"></video><figcaption>光を動かす<small>光るクラゲと光の粒だけを、背景と分けて動かす</small></figcaption></figure>
+</div>
+<footer><a href="../09_コンクセル作品集/viewer/night.html" target="_blank" rel="noopener">夜を泳ぐ</a><a href="../09_コンクセル作品集/atlas/release/Conxel-Sea.html" target="_blank" rel="noopener">逆光の海</a><a href="../09_コンクセル作品集/viewer/tide.html" target="_blank" rel="noopener">光の三景（潮の呼吸）</a></footer>
+</section>
+
+<section class="slide dark ocean" data-title="海の光の筋だけを揺らす">
+<figure class="bleed"><video src="assets/sea_light.mp4" autoplay muted loop playsinline poster="assets/sea_light.jpg"></video></figure><div class="shade"></div>
+<article><small>クジラと海の光　／　60秒ループの試験</small>
+<h2>海の光の筋だけを揺らす。</h2>
+<p>光の層だけを動かす。止めると元の絵と1画素もずれない（<em>差 0</em>）。60秒ループの継ぎ目も<em>差 0</em>。</p></article>
+<footer><a href="../09_コンクセル作品集/video/sea.mp4" target="_blank" rel="noopener">クジラと海の光</a></footer>
+</section>
+
+<section class="slide film" data-title="風で、髪の一本だけを動かす">
+<header><b>CONXEL</b>結果2　／　髪の一本を動かす</header>
+<h2>風で、髪の一本だけを動かす。<small>『藍の潮』の細い白髪を拡大</small></h2>
+<figure><video src="assets/hair_single.mp4" autoplay muted loop playsinline poster="assets/hair_single.jpg"></video></figure>
+<p>試験に使った 30 枚の絵では、止めて層を重ね直すと、元の絵と<em>全画素が一致</em>した。</p>
+<footer><a href="../09_コンクセル作品集/atlas/release/Conxel-Gust.html" target="_blank" rel="noopener">風と髪の動き</a><a href="../09_コンクセル作品集/atlas/release/Conxel-Gust-Single.html" target="_blank" rel="noopener">髪の一本</a></footer>
+</section>
+
+<section class="slide dark mint" data-title="約6秒の動画から、表情を動かせる部品へ">
+<header><b>CONXEL</b>キャラクター例：三日月ミント</header>
+<h2>約6秒の動画から、表情を動かせる部品へ。</h2>
+<figure><video src="assets/mint_compare.mp4" autoplay muted loop playsinline poster="assets/mint_compare.jpg"></video>
+<figcaption><span>元の動画（Grok）</span><span>部品にして動かす（GENSHI）</span></figcaption></figure>
+<p>左は動画生成 AI「Grok」の元動画。再生できる動きは決まっている。<br>右は<em>33 層の部品と 38 本のつまみ</em>で動かすモデル。GENSHI では顔の向きや表情を手で変えられる。</p>
+<p class="formats">絵を直すなら層つき画像（PSD）、キャラクターを動かすアプリ GENSHI では INX。</p>
+<footer><a href="../07_ミント_GENSHI/05_Conxel.html" target="_blank" rel="noopener">部品を見る</a><a href="../07_ミント_GENSHI/04_Comparison.mp4" target="_blank" rel="noopener">左右比較</a></footer>
+</section>
+
+<section class="slide" data-title="色が出る前に、部品の情報を記録できた">
+<header><b>CONXEL</b>画像生成 AI と組み合わせる</header>
+<h2>色が出る前に、部品の情報を記録できた。</h2>
+<p>完成すると、色だけの絵になる。<br>そこで画像生成 AI（拡散モデル）を色が出る直前で止めて、部品の情報を先に記録した。</p>
+<div class="flow">
+<article>
+<svg viewBox="0 0 330 216" role="img"><title>生成途中の情報を点で表した模式図</title>
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="4" fill="#bccbd2"/></pattern>
+<pattern id="dense" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="6" fill="#214661"/></pattern>
+<path id="strand" d="M20 208Q51 74 192 50Q282 34 322 3Q283 57 198 76Q73 108 20 208Z"/>
+</defs>
+<rect width="330" height="216" fill="url(#dots)"/><use href="#strand" fill="url(#dense)"/>
+<use href="#strand" transform="translate(47 69) scale(.79)" fill="url(#dense)"/>
+</svg>
+<h3>絵を生成中</h3><p>色に変わる前の情報</p>
+</article><i></i>
+<article class="save">
+<svg viewBox="-85 0 500 216" role="img"><title>髪とその下に隠れる面を分けて記録する</title>
+<path d="M33 143 208 77 306 124 130 197Z" fill="#76c0b5" stroke="#006d70" stroke-width="3"/>
+<path d="M33 143V75M306 124V56M130 197V129" stroke="#006d70" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M33 75 208 9 306 56 130 129Z" fill="#fff" stroke="#006d70" stroke-width="3"/>
+<path d="M61 86Q125 35 253 33Q153 49 99 113Z" fill="#e56d38"/>
+<g fill="#10253a" font-size="28" font-weight="700">
+<path d="M-12 32H55L109 72M320 175H268L210 142" stroke="#10253a" stroke-width="2" fill="none"/>
+<circle cx="109" cy="72" r="4"/><circle cx="210" cy="142" r="4"/>
+<text x="-26" y="42" text-anchor="end">髪</text><text x="330" y="185">下地</text>
+</g>
+</svg>
+<h3>ここで記録</h3><p>部品と下地を推定して保存</p>
+</article><i></i>
+<article>
+<svg viewBox="0 0 330 216" role="img"><title>色がついた髪の模式図</title>
+<rect width="330" height="216" fill="#143b5d"/><use href="#strand" fill="#fbac66"/><use href="#strand" transform="translate(47 69) scale(.79)" fill="#ffdba3"/>
+</svg>
+<h3>生成を再開</h3><p>初めて色が出る</p>
+</article>
+</div>
+<p class="flow-note">どの点が髪かを決めたのは、<em>外付けの推定器</em>（別のプログラム）。<br>近くの髪は多く拾えるが、遠くの髪や飾りは見分けにくい（付録に数字）。</p>
+<footer><a href="../09_コンクセル作品集/atlas/release/Conxel-Atlas.html" target="_blank" rel="noopener">生成途中の実験</a></footer>
+</section>
+
+<section class="slide" data-title="元に戻ることと、正しく分けられることは別">
+<header><b>CONXEL</b>いまの限界</header>
+<h2>元に戻ることと、正しく分けられることは別。</h2>
+<div class="limit-grid">
+<div>
+<figure class="arc"><img src="assets/demo_move.jpg" alt="逆光の海の合成画面。胸の細い白い弧">
+<svg viewBox="0 0 690 520"><circle cx="249" cy="304" r="75" stroke="#10233b" stroke-width="10" fill="none"/><circle cx="249" cy="304" r="75" stroke="#ffe4a0" stroke-width="6" fill="none"/></svg></figure>
+<figcaption><small>海の絵（逆光の海）</small>黄色い丸の中の細い白い弧。<br>「髪だけ」を表示すると、<em>この線が消えた</em><br>（別の層に入っていた）。</figcaption>
+</div>
+<div>
+<article><h3>隠れたところは、すべて推定</h3><p>髪の裏にある肌の色は、元の絵からは見えない。</p></article>
+<article><h3>遠くの髪や髪飾りを見分けにくい</h3><p>人物がいない絵も苦手。</p></article>
+<article><h3>付録の採点も、点を選んだのは実験した AI 自身。</h3><p>第三者の正解とは比べていない。</p></article>
+<article><small>制作者の見立て・未検証</small><p>プログラム（コード）だけで絵を描くと、<br>画像生成 AI のような繊細な描き込みは難しいと感じる。</p></article>
+</div>
+</div><footer></footer>
+</section>
+
+<section class="slide dark uses" data-title="絵を動かす。人と AI で描き継ぐ。">
+<header><b>CONXEL</b>使い道</header>
+<h2>絵を動かす。人と AI で描き継ぐ。</h2>
+<div class="uses-grid">
+<article><h3>動かせる素材</h3><figure><video src="assets/mint_compare.mp4" autoplay muted loop playsinline poster="assets/mint_compare.jpg"></video></figure><p>一枚絵や動画から、<br>ミントのように動かせる部品へ。</p></article>
+<article><h3>動く背景</h3><figure class="scenes"><video src="assets/bg_rain.mp4" autoplay muted loop playsinline poster="assets/bg_rain.jpg"></video><video src="assets/bg_desert.mp4" autoplay muted loop playsinline poster="assets/bg_desert.jpg"></video><video src="assets/bg_rooftop.mp4" autoplay muted loop playsinline poster="assets/bg_rooftop.jpg"></video></figure><p>一枚絵の雨や光だけを<br>揺らして、動く背景に。<small>雨の路地、砂漠の遺跡、夜の屋上</small></p></article>
+<article><h3>コンクセル・ペイント</h3><figure><video src="assets/paint_demo.mp4" autoplay muted loop playsinline poster="assets/paint_demo.jpg"></video></figure><p>人が描いて保存<br><em>→</em> プログラムが「AI の星」の層を足す<br><em>→</em> 人が読み込み直して続きを描く。</p></article>
+</div>
+<aside><small>制作者の見立て・未検証</small>画素ごとに扱えるので、ドット絵のように点を生かす表現とも相性がよさそう。</aside>
+<footer><a href="../09_コンクセル作品集/video/rain_alley.mp4" target="_blank" rel="noopener">雨の路地</a><a href="../09_コンクセル作品集/video/desert_ruins.mp4" target="_blank" rel="noopener">砂漠の遺跡</a><a href="../09_コンクセル作品集/video/night_rooftop.mp4" target="_blank" rel="noopener">夜の屋上</a><a href="../01_コンクセルペイント/conxel-canvas/index.html" target="_blank" rel="noopener">コンクセル・ペイント</a></footer>
+</section>
+
+<section class="slide dark future" data-title="画像と動画の境目は、消えるだろうか。">
+<figure class="bleed"><video src="assets/hair_gust183.mp4" autoplay muted loop playsinline poster="assets/hair_gust183.jpg"></video></figure><div class="shade"></div>
+<header><b>CONXEL</b>展望</header>
+<h2>画像と動画の境目は、消えるだろうか。</h2>
+<article>
+<h3>もし、AI の推論が進んだら。</h3>
+<p>遠くの髪と小さな飾りを見分けて、<br>意味のまとまりごとに、思い通りに動かせるだろうか。</p>
+<h3>さらに、その場で画素を動かせたら。</h3>
+<p>見たい動きを伝えるたび、AI が一つひとつの画素を<br>リアルタイムに動かす。そんな絵を、静止画と呼ぶだろうか。</p>
+</article>
+<aside><em>条件</em>　所属を正しく見分けること。遠景や飾りで線を失わないこと。操作に追いつく速さで描くこと。</aside>
+<footer></footer>
+</section>
+
+<section class="slide" data-title="会場で、さわってみよう">
+<header><b>CONXEL</b>体験</header>
+<h2>会場で、さわってみよう。</h2>
+<nav class="showcase">
+<a href="../01_コンクセルペイント/conxel-canvas/index.html" target="_blank" rel="noopener"><img src="assets/paint_demo.jpg" alt=""><span>コンクセル・ペイント</span><small>交代で描く</small></a>
+<a href="../09_コンクセル作品集/viewer/night.html" target="_blank" rel="noopener"><img src="assets/night_full.jpg" alt=""><span>夜を泳ぐ</span><small>金魚や猫を消す</small></a>
+<a href="../09_コンクセル作品集/video/sea.mp4" target="_blank" rel="noopener"><img src="assets/sea_light.jpg" alt=""><span>クジラと海の光</span><small>光の揺れを見る</small></a>
+<a href="../09_コンクセル作品集/atlas/release/Conxel-Gust.html" target="_blank" rel="noopener"><img src="assets/hair_gust183.jpg" alt=""><span>風と髪の動き</span><small>髪を揺らす</small></a>
+<a href="../07_ミント_GENSHI/05_Conxel.html" target="_blank" rel="noopener"><img src="assets/mint_compare.jpg" alt=""><span>三日月ミント</span><small>部品を見る</small></a>
+</nav>
+<h3>研究・制作の分担</h3>
+<div class="credits">
+<p><b>Codex（GPT 系の AI）</b>12月12日〜19日の主な研究・実験</p>
+<p><b>オーナー（人）</b>方向づけと、目で見ての評価・指摘</p>
+<p><b>Claude（別の AI）</b>11月の動く背景の比較、<br>12月11日の軽量化と動画19本の測定</p>
+<p><b>絵の生成</b>手元の PC で動く画像生成モデル</p>
+</div>
+<p class="byline">コンクセル・ペイントに同梱の『灯をつなぐ』の絵は「シロナ＝リンク」。三日月ミントの元動画は Grok。</p>
+<footer></footer>
+</section>
+
+<section class="slide numbers" data-title="付録｜記録の時刻、細線の反応、復元の差">
+<header><b>CONXEL</b>付録　／　測定値</header>
+<h2>記録の時刻、細線の反応、復元の差</h2>
+<div class="measure">
+<article>
+<h3>色が出るまで <small>（8ページの記録の時刻）</small></h3>
+<div class="timing"><div><strong>102.625</strong> 秒<br>部品と下地を保存</div><span>⟶</span><div><strong>102.938</strong> 秒<br>最初の色が出る</div></div>
+<p>別の試験でも、色が出る <em>115〜145 ミリ秒前</em>に確定。再実行しても同じ結果だった。</p>
+<h3 style="border-top:2px solid var(--rule);padding-top:27px;margin-top:48px">層を重ね直す試験</h3>
+<p>30枚、計 <strong>35,020,800</strong> 画素で<br>元の絵との差は <em>0</em>。</p>
+</article>
+<article>
+<h3>細線の中心と周囲を見分ける点数</h3>
+<p>AUC は、0.5 が当てずっぽう、1 が満点。</p>
+<table>
+<tr><td>「髪」の語</td><td>0.919</td></tr>
+<tr><td>品質を表す語</td><td>0.925</td></tr>
+<tr><td>ただの雑音</td><td>0.904</td></tr>
+<tr><td>「髪」の反応から平均を引く</td><td>0.524</td></tr>
+</table>
+</article>
+</div>
+<aside>「髪」の語だけでなく、ただの雑音でも高い点が出た。平均を引くと、ほぼ当てずっぽう（0.524）。<em>反応が強い＝髪、とは言えない。</em></aside>
+<footer></footer>
+</section>
+
+<section class="slide score numbers" data-title="付録｜初めて見る絵での採点結果">
+<header><b>CONXEL</b>付録　／　初見の絵</header>
+<h2>初めて見る絵での採点結果</h2>
+<p>初めて見る絵で、どの点が何かを当てられたか。<br>採点する点は実験した AI 自身が選んだ。第三者の正解ではなく、全画素の正答率でもない。</p>
+<table>
+<thead><tr><th>見分ける対象</th><th>一致した点 ／ 採点した点</th></tr></thead>
+<tbody>
+<tr><td>大まかな5分類</td><td>6,661 / 6,748</td></tr>
+<tr><td>近くの細い髪</td><td>358 / 380</td></tr>
+<tr><td>遠くの細い髪</td><td><em>1 / 213</em></td></tr>
+</tbody></table>
+<aside>別の試験では、花・リボン・薔薇を髪と誤った。<br>さらに別の試験では、銀のヘアピンを、採点した <em>6 / 6 点</em>すべて髪と誤った。</aside>
+<footer></footer>
+</section>
+
+<section class="slide dark sources" data-title="出典">
+<header><b>CONXEL</b>資料</header>
+<h2>出典</h2>
+<dl>
+<dt>コンクセル研究まとめ</dt>
+<dd>1章　仕組み<br>3章 A　元の絵に戻ることと分け方<br>3章 B〜D　生成途中の実験と初見試験<br>3章 K　海の光の試験<br>5章　限界　／　7章・9章　役割</dd>
+<dt>コンクセル・ペイント 説明書</dt><dd>人が描く　／　AI が描き足す</dd>
+<dt>三日月ミント 展示説明書</dt><dd>元動画、部品の構成、GENSHI での操作</dd>
+<dt>コンクセル作品集 説明書</dt><dd>作品名、動画の構成</dd>
+</dl>
+<aside><em>注記</em>　コードによる描き込みとドット絵との相性の2件は、制作者の見立てで未検証です。</aside>
+<footer></footer>
+</section>
+</main>
+<script>
+const deck = document.getElementById('deck');
+const pages = [...deck.querySelectorAll('section')];
+const clips = [...deck.querySelectorAll('video')];
+let pos = -1;
+let printing = false;
+const pad = n => String(n).padStart(2, '0');
+pages.forEach((page, i) => {
+  const count = document.createElement('span');
+  count.textContent = pad(i + 1) + ' / ' + pad(pages.length);
+  page.querySelector('footer').prepend(count);
+});
+function visible(clip) {
+  return !printing && !document.hidden && pages[pos]?.contains(clip);
+}
+for (const clip of clips) {
+  const still = document.createElement('img');
+  still.className = 'poster';
+  still.src = clip.getAttribute('poster');
+  still.alt = '';
+  clip.after(still);
+  clip.muted = true;
+  clip.addEventListener('play', () => { if (!visible(clip)) clip.pause(); });
+}
+function syncClips(restart = false) {
+  for (const clip of clips) {
+    if (!visible(clip)) {
+      clip.pause();
+      continue;
+    }
+    if (restart) clip.currentTime = 0;
+    clip.play().catch(() => {});
+  }
+}
+function fit() {
+  deck.style.setProperty('--zoom', Math.min(innerWidth / 1920, innerHeight / 1080));
+}
+function go(n, write = true) {
+  const next = Math.max(0, Math.min(n, pages.length - 1));
+  const changed = next !== pos;
+  pos = next;
+  pages.forEach((page, i) => page.classList.toggle('on', i === pos));
+  syncClips(changed);
+  if (write) history.replaceState(null, '', '#' + (pos + 1));
+}
+function hash() { go((parseInt(location.hash.slice(1), 10) || 1) - 1, false); }
+addEventListener('hashchange', hash);
+addEventListener('resize', fit);
+addEventListener('beforeprint', () => { printing = true; syncClips(); });
+addEventListener('afterprint', () => { printing = false; syncClips(); });
+document.addEventListener('visibilitychange', () => syncClips());
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || (e.target.closest('a') && e.key === 'Enter')) return;
+  const k = e.key;
+  if (['ArrowRight','PageDown',' ','Enter'].includes(k)) go(pos + 1);
+  else if (['ArrowLeft','PageUp','Backspace'].includes(k)) go(pos - 1);
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(pages.length - 1);
+  else if (k.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else return;
+  e.preventDefault();
+});
+addEventListener('click', e => {
+  if (!e.target.closest('a') && !getSelection().toString()) go(pos + (e.clientX < innerWidth * .2 ? -1 : 1));
+});
+fit();
+hash();
+window.__slides = pages.length;
+</script>
+</body>
+</html>
