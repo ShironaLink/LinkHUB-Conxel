@@ -21,4 +21,6 @@ AI が図形（SVG）ではなく画素の単位で絵を描き、人と AI が�
 
 ## ライセンス
 
-未定。
+コードは [Apache License 2.0](LICENSE)。配り直すときは [NOTICE](NOTICE) を残してください。
+`media/` と `works/` の動画・画像・作品データは [CC BY 4.0](media/LICENSE.md)（表示：Conxel / ProjectLinkHUB）。
+「LinkHUB」「Conxel」の名前を公式であるかのように使う権利は含みません。
