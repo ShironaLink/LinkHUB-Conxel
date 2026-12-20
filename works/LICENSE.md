@@ -1,12 +1,15 @@
-# media/・works/・slides/ のライセンス
+# 解説・資料のライセンス（paper/・media/・works/・slides/）
 
-このリポジトリの `media/`・`works/`・`slides/` に置く動画・画像・作品データ・発表スライドは、
+このリポジトリの論文・解説文・図版・動画・画像・作品データ・発表スライドは、
 クリエイティブ・コモンズ 表示-非営利 4.0 国際（CC BY-NC 4.0）で公開します。
-営利目的での利用はできません。営利で使いたい場合は ProjectLinkHUB に相談してください。
 
 https://creativecommons.org/licenses/by-nc/4.0/deed.ja
 
-表示の例: 「Conxel / ProjectLinkHUB（LinkHUB）」
+表示の例: 「Conxel / LinkHUB」
 
-コード（`app/` ほか）は PolyForm Noncommercial License 1.0.0 です（リポジトリ直下の LICENSE と NOTICE）。
-論文の本文（`paper/`）は CC BY 4.0 です。
+資料そのものの販売、有料教材への転載、商品への組み込みなど、資料の商用利用は許諾していません。
+法令で認められる引用などの利用は妨げません。
+
+コンクセルの理論は無料で公開しています。資料を読んで学び、自分でコードを書いて独自に実装したアプリは、商用・非商用を問わず自由に開発・配布・販売できます（LICENSE_POLICY_JA.md）。
+
+ソフトウェア（`app/` ほか）は LinkHUB 非商用ライセンス 1.0 です（リポジトリ直下の LICENSE）。
