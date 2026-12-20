@@ -13,7 +13,8 @@ AI が図形（SVG）ではなく画素の単位で絵を描き、人と AI が�
 
 ## コンクセルとは（論文的な説明）
 
-[paper/README.md](paper/README.md) — 発想、研究で分かった事、限界、展望。
+[paper/README.md](paper/README.md) — 発想、研究で分かった事、限界、展望（読みやすい版）。
+[paper/conxel_paper.md](paper/conxel_paper.md) — 技術報告（表現の形式、検証の原則、実験の数値）。
 
 ## 発表スライド
 
