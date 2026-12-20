@@ -104,4 +104,5 @@ Conxel の設計目標は、描画の最小単位である画素に意味と幾�
 
 ## ライセンス
 
-本文は CC BY 4.0、実装は Apache License 2.0。
+本文は CC BY 4.0。このリポジトリの実装（コード）は PolyForm Noncommercial 1.0.0、作品・動画・スライドは CC BY-NC 4.0。
+ここに書いた方法を読んで独自に実装することは、営利目的を含めて自由です。その際は「Conxel / ProjectLinkHUB」の名前を出してください。
