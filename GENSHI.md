@@ -2,6 +2,20 @@
 
 Windows でコンクセル本体と GENSHI の体験版を非商用で無料で使えるセットです。コンクセルには Conxel Models、Conxel Motion v2、動画の取り込みと再構成、ペイントを収録しています。
 
+[動画で見る　うさぎ娘のあいさつ](media/videos/usagi_greeting.mp4) ・ [コンクセル・ペイントの使い方](app/README.md)
+
+<details>
+<summary>English · From video to an animated model</summary>
+
+1. Download and extract the [free Windows package](https://github.com/ShironaLink/LinkHUB-Conxel/releases/download/genshi-conxel-trial-20261221/GENSHI_Conxel_win_trial_20261221.zip). It includes Conxel, Conxel Paint and the GENSHI trial for noncommercial use.
+2. Open `GENSHI/Conxel/index.html` in Chrome or Edge with WebGPU enabled. Select a video that plays in your browser.
+3. Compare the original motion with the reconstructed layers. Check the eyes and mouth if detected. Overlapping arms, hair and faces can need manual corrections.
+4. Choose **モデルを保存 .inx** (Save model). Open the resulting file in `GENSHI/genshi.exe`, switch to **Edit Animation**, select `Conxel_Replay` in **Animation List** and press ▶ in **Timeline**.
+
+See the [commercial edition on BOOTH](https://linkhub.booth.pm/items/9459342) and the [usage guide](LICENSE_POLICY_JA.md) in Japanese before monetizing a project.
+
+</details>
+
 ## はじめる
 
 1. [Windows 無料版の ZIP](https://github.com/ShironaLink/LinkHUB-Conxel/releases/download/genshi-conxel-trial-20261221/GENSHI_Conxel_win_trial_20261221.zip) をダウンロードし、全体を展開します。
