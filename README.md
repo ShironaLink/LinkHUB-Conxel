@@ -3,6 +3,14 @@
 画素の一つ一つに、色だけでなく「どの部品か・前か後ろか・どう動くか」を持たせる、絵の表し方。
 AI が図形（SVG）ではなく画素の単位で絵を描き、人と AI が同じキャンバスに描き足していける。
 
+## コンクセル本体と GENSHI の体験版
+
+[**Windows 無料版をダウンロード（ZIP）**](https://github.com/ShironaLink/LinkHUB-Conxel/releases/download/genshi-conxel-trial-20261221/GENSHI_Conxel_win_trial_20261221.zip)　｜　[使い方と製品版との違い](GENSHI.md)　｜　[リリース情報・SHA-256](https://github.com/ShironaLink/LinkHUB-Conxel/releases/tag/genshi-conxel-trial-20261221)
+
+「お試し幻姿（β）」と、BOOTH 版と同じコンクセル本体・ペイントを収録しています。ZIP 全体を展開して、WebGPU が有効な Chrome または Edge で `GENSHI/Conxel/index.html` を開きます。手元の動画からパーツと動きを取り込み、出力した `.inx` を `GENSHI/genshi.exe` で編集できます。
+
+無料版は非商用向けです。収益化や受託制作などを始める前に [BOOTH の GENSHI セット](https://booth.pm/ja/items/9154658)をご購入ください。
+
 ## まず触る：コンクセル・ペイント
 
 `app/index.html` を新しい Chrome / Edge で開くだけで動きます（ネット接続・サーバー不要）。
