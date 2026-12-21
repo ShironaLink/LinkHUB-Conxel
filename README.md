@@ -9,7 +9,7 @@ AI が図形（SVG）ではなく画素の単位で絵を描き、人と AI が�
 
 「お試し幻姿（β）」と、BOOTH 版と同じコンクセル本体・ペイントを収録しています。ZIP 全体を展開して、WebGPU が有効な Chrome または Edge で `GENSHI/Conxel/index.html` を開きます。手元の動画からパーツと動きを取り込み、出力した `.inx` を `GENSHI/genshi.exe` で編集できます。
 
-無料版は非商用向けです。収益化や受託制作などを始める前に [BOOTH の GENSHI セット](https://booth.pm/ja/items/9154658)をご購入ください。
+無料版は非商用向けです。収益化や受託制作などを始める前に [BOOTH の GENSHI セット](https://linkhub.booth.pm/items/9459342)をご購入ください。
 
 ## まず触る：コンクセル・ペイント
 
