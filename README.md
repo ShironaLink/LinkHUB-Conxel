@@ -3,6 +3,21 @@
 画素の一つ一つに、色だけでなく「どの部品か・前か後ろか・どう動くか」を持たせる、絵の表し方。
 AI が図形（SVG）ではなく画素の単位で絵を描き、人と AI が同じキャンバスに描き足していける。
 
+[絵に描き足す](app/samples/)　・　[動きを動画で見る](media/)　・　[作品を開く](works/)　・　[仕組みを読む](paper/)　・　[発表スライド](slides/)
+
+<details>
+<summary>English · Get started with Conxel</summary>
+
+Conxel stores each pixel’s color, the part it belongs to, its layer order and how it moves. In the [goldfish demo](media/videos/night_swimmer_layers.mp4), you can see the sky behind the fish when their layer is hidden.
+
+- **Paint** — [Add a layer to the sample painting](app/samples/) or [explore two layered works](works/).
+- **Animate** — [Download the free Windows ZIP](https://github.com/ShironaLink/LinkHUB-Conxel/releases/download/genshi-conxel-trial-20261221/GENSHI_Conxel_win_trial_20261221.zip) and follow the [video-to-model guide](GENSHI.md). The package includes Conxel, Conxel Paint and the GENSHI trial for noncommercial use.
+- **Explore** — Browse the [video clips](media/), [research summary](paper/) and [exhibition slides](slides/).
+
+For commercial use of the official tools, see the [GENSHI set on BOOTH](https://linkhub.booth.pm/items/9459342). The [usage guide](LICENSE_POLICY_JA.md) explains the terms for the tools, reference materials and independent implementations in Japanese.
+
+</details>
+
 ## コンクセル本体と GENSHI の体験版
 
 [**Windows 無料版をダウンロード（ZIP）**](https://github.com/ShironaLink/LinkHUB-Conxel/releases/download/genshi-conxel-trial-20261221/GENSHI_Conxel_win_trial_20261221.zip)　｜　[使い方と製品版との違い](GENSHI.md)　｜　[リリース情報・SHA-256](https://github.com/ShironaLink/LinkHUB-Conxel/releases/tag/genshi-conxel-trial-20261221)
