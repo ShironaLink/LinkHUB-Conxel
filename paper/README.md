@@ -2,6 +2,17 @@
 
 ProjectLinkHUB（LinkHUB）／2026年9月〜12月の研究のまとめ
 
+[技術報告と測定値を読む](conxel_paper.md) ・ [25層の絵で動きを見る](../media/videos/night_swimmer_layers.mp4)
+
+<details>
+<summary>English · How Conxel represents a painting</summary>
+
+Conxel records which part each pixel belongs to, how layers overlap and how pixels move. This lets an artist change one part of a painting at a time. Rebuilding the original image pixel for pixel verifies the reconstruction. Checking whether the assigned parts make sense is a separate test.
+
+The [technical report](conxel_paper.md) gives the methods and measurements in Japanese. The [layer demo](../media/videos/night_swimmer_layers.mp4) shows how the parts can be hidden and restored.
+
+</details>
+
 ## 要旨
 
 AI が絵を描くとき、今の方法はおおむね二つです。図形として描く（SVG など）か、画像生成で一枚の塊として出すか。前者は画素の細かさを持てず、後者は「どの点が何の部品か」を持ちません。
